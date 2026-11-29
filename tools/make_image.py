@@ -148,6 +148,8 @@ CONTINENTS = [
     [(-17, 21), (-10, 30), (-6, 36), (10, 37), (20, 32), (32, 31), (35, 28), (43, 12), (51, 12), (40, -5), (40, -15), (33, -26), (20, -35), (12, -18), (12, -5), (9, 4), (-8, 4), (-17, 14)],
     [(35, 30), (35, 36), (40, 42), (30, 46), (40, 67), (60, 70), (100, 77), (140, 72), (170, 68), (160, 58), (140, 52), (130, 42), (122, 31), (120, 22), (108, 18), (100, 8), (98, 15), (92, 22), (80, 15), (77, 8), (72, 20), (60, 25), (56, 27), (52, 23), (56, 18), (52, 15), (45, 13), (40, 20)],
     [(114, -22), (122, -18), (130, -12), (137, -12), (146, -18), (153, -27), (150, -37), (140, -38), (130, -32), (115, -34)],
+    [(172, -34), (178, -38), (174, -42), (167, -46), (170, -41)],
+    [(130, 31), (135, 34), (141, 38), (142, 44), (139, 40), (133, 35)],
 ]
 
 
@@ -155,7 +157,7 @@ def draw_map(img, x0, y0, w, h, pins, fpin):
     # drawn on its own tile so the continents are clipped to the frame
     tile = Image.new("RGB", (w, h), (214, 228, 240))
     t = ImageDraw.Draw(tile)
-    lon0, lon1, lat0, lat1 = -125, 150, 70, -42
+    lon0, lon1, lat0, lat1 = -128, 180, 72, -56
 
     def proj(lon, lat):
         return (lon - lon0) / (lon1 - lon0) * w, (lat - lat0) / (lat1 - lat0) * h
@@ -163,9 +165,10 @@ def draw_map(img, x0, y0, w, h, pins, fpin):
     for poly in CONTINENTS:
         t.polygon([proj(*p) for p in poly], fill=(196, 191, 176), outline=(160, 155, 140))
     placed = []
-    r = 8
+    r = 7
     for n, lat, lon in pins:
         px, py = proj(lon, lat)
+        px, py = min(max(px, r + 1), w - r - 2), min(max(py, r + 1), h - r - 2)  # keep whole pin inside the frame
         # nudge a pin off any pin already placed so numbers never overlap
         for _ in range(6):
             clash = [q for q in placed if abs(q[0] - px) < 2 * r and abs(q[1] - py) < 2 * r]
@@ -192,78 +195,110 @@ def main():
     d.text((24, 18), news["kicker"], font=SANS_B(15), fill=RED)
     d.text((22, 36), news["date"], font=fit(d, news["date"], SERIF_B, W - 48, 64), fill=INK)
     d.text((24, 110), news["subtitle"], font=fit(d, news["subtitle"], SANS_B, W - 48, 18), fill=MUTED)
-    x = 24
-    for r in news["regions"]:
-        x = chip(d, x, 140, r, NAVY, SANS_B(12)) + 6
 
-    # three main cards
-    cw, cy0, ch = 318, 172, 310
+    # counts, worked out from the stories themselves
+    stories = news["main"] + news["small"] + news["also"]
+    per_region = {}
+    for s in stories:
+        per_region[s["region"]] = per_region.get(s["region"], 0) + 1
+    fields = {s["field"] for s in stories}
+    stats = f"{len(stories)} STORIES · {len(per_region)} REGIONS · {len(fields)} FIELDS"
+    d.text((W - 24 - d.textlength(stats, font=SANS_B(15)), 18), stats, font=SANS_B(15), fill=NAVY)
+    x = 24
+    for r in sorted(per_region, key=lambda k: (-per_region[k], news["region_order"].index(k))):
+        x = chip(d, x, 138, f"{r} {per_region[r]}", NAVY, SANS_B(12)) + 6
+
+    # the day in UTC: one thin strip
+    d.rectangle([24, 162, W - 24, 184], fill=INK)
+    x = chip(d, 24, 162, "THE DAY IN UTC", RED, SANS_B(12), pad=8) + 6
+    strip = "   ".join(f"{t} {label}" for t, label in news["utc"])
+    fs = fit(d, strip, SANS, W - 32 - x, 13)
+    for t, label in news["utc"]:
+        d.text((x, 166), t, font=SANS_B(fs.size), fill=(250, 200, 80))
+        x += d.textlength(t + " ", font=SANS_B(fs.size))
+        d.text((x, 166), label, font=fs, fill=CARD)
+        x += d.textlength(label + "   ", font=fs)
+
+    # three main cards: band with icon, badge and status; title; two lines of fact
+    cw, cy0, ch = 318, 194, 200
     for i, s in enumerate(news["main"]):
         x0 = 24 + i * (cw + 15)
         d.rectangle([x0, cy0, x0 + cw, cy0 + ch], fill=CARD, outline=LINE)
-        d.rectangle([x0, cy0, x0 + cw, cy0 + 100], fill=(236, 233, 225))
-        icon(d, s["icon"], x0 + 60, cy0 + 50, 80)
-        d.text((x0 + 120, cy0 + 14), f'{s["n"]}  {s["place"]}', font=SANS_B(16), fill=INK)
-        d.text((x0 + 120, cy0 + 36), s["field"], font=SANS(13), fill=MUTED)
-        chip(d, x0 + 120, cy0 + 60, s["badge"], INK, SANS_B(16))
-        y = cy0 + 112
-        for line in wrap(d, s["title"], SERIF_B(23), cw - 24):
+        d.rectangle([x0, cy0, x0 + cw, cy0 + 84], fill=(236, 233, 225))
+        icon(d, s["icon"], x0 + 52, cy0 + 42, 70)
+        d.text((x0 + 104, cy0 + 10), f'{s["n"]}  {s["place"]}', font=fit(d, f'{s["n"]}  {s["place"]}', SANS_B, cw - 112, 16), fill=INK)
+        d.text((x0 + 104, cy0 + 31), s["field"], font=SANS(12), fill=MUTED)
+        end = chip(d, x0 + 104, cy0 + 50, s["badge"], INK, SANS_B(15))
+        chip(d, end + 6, cy0 + 53, s["status"], STATUS[s["status"]], SANS_B(11))
+        y = cy0 + 92
+        for line in wrap(d, s["title"], SERIF_B(23), cw - 24)[:2]:
             d.text((x0 + 12, y), line, font=SERIF_B(23), fill=INK)
             y += 28
         y += 4
-        for fact in s["facts"]:
-            for line in wrap(d, fact, SANS(14), cw - 24):
-                d.text((x0 + 12, y), line, font=SANS(14), fill=INK)
-                y += 18
-        chip(d, x0 + 12, cy0 + ch - 30, s["status"], STATUS[s["status"]], SANS_B(13))
+        for fact in s["facts"][:2]:
+            d.text((x0 + 12, y), fact, font=fit(d, fact, SANS, cw - 24, 14), fill=INK)
+            y += 18
 
-    # small cards: 2 columns x 4 rows, last slot = legend
-    sx0, sy0, sw, sh = 24, 496, 323, 84
+    # small cards: 2 columns x 4 rows, last slot = date check
+    sx0, sy0, sw, sh = 24, 404, 323, 76
     for k, s in enumerate(news["small"]):
         col, row = k % 2, k // 2
         x0, y0 = sx0 + col * (sw + 12), sy0 + row * (sh + 8)
         d.rectangle([x0, y0, x0 + sw, y0 + sh], fill=CARD, outline=LINE)
         icon(d, s["icon"], x0 + 36, y0 + sh / 2, 52)
-        d.text((x0 + 72, y0 + 8), f'{s["n"]}  {s["place"]}', font=SANS_B(13), fill=MUTED)
-        d.text((x0 + 72, y0 + 28), s["title"], font=fit(d, s["title"], SANS_B, sw - 82, 16), fill=INK)
-        d.text((x0 + 72, y0 + 52), s["fact"], font=fit(d, s["fact"], SANS, sw - 82, 13), fill=INK)
-        chip(d, x0 + sw - 8 - d.textlength(s["status"], font=SANS_B(11)) - 12, y0 + 6, s["status"], STATUS[s["status"]], SANS_B(11))
-    # legend in the 8th slot
+        stw = d.textlength(s["status"], font=SANS_B(11)) + 12
+        head = f'{s["n"]}  {s["place"]}'
+        d.text((x0 + 72, y0 + 7), head, font=fit(d, head, SANS_B, sw - 90 - stw, 13), fill=MUTED)
+        d.text((x0 + 72, y0 + 27), s["title"], font=fit(d, s["title"], SANS_B, sw - 82, 16), fill=INK)
+        d.text((x0 + 72, y0 + 50), s["fact"], font=fit(d, s["fact"], SANS, sw - 82, 13), fill=INK)
+        chip(d, x0 + sw - 8 - stw, y0 + 6, s["status"], STATUS[s["status"]], SANS_B(11))
+    # date check in the 8th slot: stories seen but left out as another day's news
     x0, y0 = sx0 + sw + 12, sy0 + 3 * (sh + 8)
-    d.rectangle([x0, y0, x0 + sw, y0 + sh], fill=(236, 233, 225), outline=LINE)
-    d.text((x0 + 10, y0 + 6), "HOW SURE: EACH STORY'S STATUS", font=SANS_B(12), fill=INK)
-    for j, (k, v) in enumerate(news["legend"]):
-        cx, cy = x0 + 8 + (j % 2) * 158, y0 + 24 + (j // 2) * 19
-        end = chip(d, cx, cy, k, STATUS[k], SANS_B(10), pad=4)
-        d.text((end + 4, cy + 2), v, font=fit(d, v, SANS, cx + 154 - end - 4, 11), fill=INK)
+    d.rectangle([x0, y0, x0 + sw, y0 + sh], fill=(252, 236, 200), outline=(200, 150, 60))
+    chip(d, x0 + 8, y0 + 5, "DATE CHECK: NOT 29 NOV, LEFT OUT", (150, 90, 20), SANS_B(11))
+    for j, line in enumerate(news["date_check"]):
+        d.text((x0 + 10, y0 + 25 + j * 12), line, font=fit(d, line, SANS, sw - 20, 11), fill=INK)
 
     # right column: map + numbers
     rx, rw = 694, 306
-    d.text((rx, 496), "WHERE", font=SANS_B(13), fill=INK)
-    draw_map(img, rx, 514, rw, 160, news["pins"], SANS_B(11))
-    d.rectangle([rx, 684, rx + rw, 860], fill=NAVY)
-    d.text((rx + 12, 692), "THE DAY IN NUMBERS", font=SANS_B(14), fill=(250, 200, 80))
+    pins = [(s["n"], *s["pin"]) for s in stories if "pin" in s]
+    draw_map(img, rx, sy0, rw, 166, pins, SANS_B(9))
+    chip(d, rx + 4, sy0 + 4, "WHERE", INK, SANS_B(10), pad=4)
+    ny0, ny1 = sy0 + 172, sy0 + 4 * sh + 3 * 8
+    d.rectangle([rx, ny0, rx + rw, ny1], fill=NAVY)
+    d.text((rx + 12, ny0 + 7), "THE DAY IN NUMBERS", font=SANS_B(14), fill=(250, 200, 80))
     for j, (num, label) in enumerate(news["numbers"]):
-        y = 716 + j * 28
-        d.text((rx + 12, y), num, font=SERIF_B(22), fill=CARD)
-        d.text((rx + 110, y + 5), label, font=SANS(14), fill=CARD)
+        y = ny0 + 28 + j * 24
+        d.text((rx + 12, y), num, font=SERIF_B(20), fill=CARD)
+        d.text((rx + 100, y + 4), label, font=fit(d, label, SANS, rw - 108, 14), fill=CARD)
 
-    # timeline
-    ty = 878
-    d.text((24, ty), "TIMELINE · 29 NOV (UTC)", font=SANS_B(13), fill=INK)
-    d.line([(40, ty + 34), (W - 40, ty + 34)], fill=INK, width=3)
-    for j, (t, label) in enumerate(news["timeline"]):
-        x = 70 + j * 205
-        d.ellipse([x - 6, ty + 28, x + 6, ty + 40], fill=RED)
-        d.text((x - 20, ty + 44), t, font=SANS_B(15), fill=INK)
-        d.text((x - 20, ty + 62), label, font=fit(d, label, SANS, 190, 13), fill=MUTED)
+    # the numbered list of the rest of the day
+    ly = sy0 + 4 * sh + 3 * 8 + 12
+    d.text((24, ly), "ALSO ON SUNDAY 29 NOVEMBER", font=SANS_B(15), fill=RED)
+    d.line([(24 + d.textlength("ALSO ON SUNDAY 29 NOVEMBER", font=SANS_B(15)) + 10, ly + 9), (W - 24, ly + 9)], fill=LINE, width=1)
+    items = news["also"]
+    rows = (len(items) + 1) // 2
+    colw, rowh = (W - 48 - 20) // 2, 21
+    for k, s in enumerate(items):
+        x0 = 24 + (k // rows) * (colw + 20)
+        y0 = ly + 24 + (k % rows) * rowh
+        num = f'{s["n"]}'
+        d.text((x0, y0), num, font=SANS_B(13), fill=RED)
+        x = x0 + 24
+        d.text((x, y0), s["place"], font=SANS_B(13), fill=INK)
+        x += d.textlength(s["place"] + "  ", font=SANS_B(13))
+        d.text((x, y0 + 1), s["text"], font=fit(d, s["text"], SANS, x0 + colw - x, 12), fill=INK)
 
-    # date check + footer
-    dy = 962
-    d.rectangle([24, dy, W - 24, dy + 34], fill=(252, 236, 200), outline=(200, 150, 60))
-    x = chip(d, 32, dy + 8, "DATE CHECK: NOT 29 NOV, LEFT OUT", (150, 90, 20), SANS_B(11)) + 8
-    d.text((x, dy + 9), "  ·  ".join(news["date_check"]), font=SANS(12), fill=INK)
-    d.text((24, 1004), news["footer"], font=SANS(11), fill=MUTED)
+    # footer: status legend, then sources
+    fy = H - 44
+    x = 24
+    d.text((x, fy + 2), "HOW SURE:", font=SANS_B(11), fill=INK)
+    x += d.textlength("HOW SURE: ", font=SANS_B(11))
+    for k, v in news["legend"]:
+        x = chip(d, x, fy, k, STATUS[k], SANS_B(10), pad=4) + 4
+        d.text((x, fy + 2), v, font=SANS(11), fill=MUTED)
+        x += d.textlength(v, font=SANS(11)) + 12
+    d.text((24, H - 22), news["footer"], font=fit(d, news["footer"], SANS, W - 48, 11), fill=MUTED)
 
     pal = img.quantize(colors=64, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     pal.save(out, optimize=True)

@@ -1,106 +1,104 @@
 {
   "date": "SUNDAY 29 NOVEMBER 2026",
   "kicker": "THE WORLD'S NEWS IN ONE PAGE",
-  "subtitle": "Spain votes in a snap election · Tanker hit by mine near Hormuz · Swiss decide four referendums",
-  "regions": ["EUROPE", "MIDDLE EAST", "LATIN AMERICA", "AFRICA", "ASIA"],
+  "subtitle": "Spain votes in a snap election · Iran says tanker hit a mine near Hormuz · Swiss decide four referendums",
+  "region_order": ["EUROPE", "ASIA", "MIDDLE EAST", "AFRICA", "LATIN AMERICA", "N. AMERICA", "OCEANIA"],
+  "utc": [
+    ["08:00", "Spain polls open"],
+    ["08:15", "AUS-ENG T20I, Sydney"],
+    ["11:00", "Swiss polls close"],
+    ["15:00", "Davis Cup final"],
+    ["16:00", "F1 Qatar GP"],
+    ["19:00", "Spain polls close"],
+    ["23:00", "Ecuador first results"]
+  ],
   "main": [
     {
-      "n": 1,
-      "place": "SPAIN",
-      "field": "POLITICS",
-      "badge": "350 SEATS",
-      "status": "SCHEDULED",
-      "icon": "ballot",
+      "n": 1, "place": "SPAIN", "field": "POLITICS", "region": "EUROPE", "pin": [40.4, -3.7],
+      "badge": "350 SEATS", "status": "SCHEDULED", "icon": "ballot",
       "title": "Spain holds snap general election",
       "facts": [
-        "Sánchez called it after parliament rejected two tenant laws.",
-        "Polls put Feijóo's PP first; 176 seats needed for a majority.",
-        "Polls open 08:00-19:00 GMT."
+        "Called after parliament rejected two tenant laws.",
+        "Polls put Feijóo's PP first; 176 for a majority."
       ]
     },
     {
-      "n": 2,
-      "place": "STRAIT OF HORMUZ",
-      "field": "WAR · ENERGY",
-      "badge": "TANKER FIRE",
-      "status": "CLAIM",
-      "icon": "tanker",
+      "n": 2, "place": "STRAIT OF HORMUZ", "field": "CONFLICT", "region": "MIDDLE EAST", "pin": [26.6, 56.5],
+      "badge": "TANKER FIRE", "status": "CLAIM", "icon": "tanker",
       "title": "Iran says tanker hit sea mine",
       "facts": [
-        "Iran's navy: oil tanker on fire east of Hormuz after a mine.",
-        "Iran also claims it downed an 'enemy' drone.",
-        "War since Feb 2026; Iran is blockading the strait."
+        "Iran's navy: tanker ablaze east of Hormuz.",
+        "Iran also claims it downed an 'enemy' drone."
       ]
     },
     {
-      "n": 3,
-      "place": "SWITZERLAND",
-      "field": "DIRECT DEMOCRACY",
-      "badge": "4 VOTES",
-      "status": "SCHEDULED",
-      "icon": "swiss",
+      "n": 3, "place": "SWITZERLAND", "field": "POLITICS", "region": "EUROPE", "pin": [46.9, 7.4],
+      "badge": "4 VOTES", "status": "SCHEDULED", "icon": "swiss",
       "title": "Swiss vote in four referendums",
       "facts": [
-        "VAT rise to fund 13th AHV pension (people + cantons).",
-        "Also: fireworks curbs, married-couple tax,",
-        "war-material export law.",
-        "Results through the afternoon."
+        "VAT rise for 13th AHV pension; fireworks curbs;",
+        "married-couple tax; war-material exports."
       ]
     }
   ],
   "small": [
-    {"n": 4, "place": "YEMEN / SAUDI", "status": "CLAIM", "icon": "missile",
+    {"n": 4, "place": "AUSTRALIA · VICTORIA", "field": "POLITICS", "region": "OCEANIA", "pin": [-37.8, 145.0], "status": "OFFICIAL", "icon": "ballot",
+     "title": "Coalition landslide: 50 seats to 3", "fact": "60.8% counted; Jess Wilson premier-elect."},
+    {"n": 5, "place": "YEMEN / SAUDI", "field": "CONFLICT", "region": "MIDDLE EAST", "pin": [15.4, 44.2], "status": "CLAIM", "icon": "missile",
      "title": "Houthis claim 5 Saudi strikes", "fact": "Coalition: missile aimed at Riyadh destroyed."},
-    {"n": 5, "place": "ISRAEL", "status": "REPORTED", "icon": "handshake",
+    {"n": 6, "place": "ISRAEL", "field": "POLITICS", "region": "MIDDLE EAST", "pin": [31.8, 35.2], "status": "REPORTED", "icon": "handshake",
      "title": "Netanyahu-Eisenkot talks", "fact": "Rotating premiership offered; deadline 6 Dec."},
-    {"n": 6, "place": "ECUADOR", "status": "SCHEDULED", "icon": "ballot",
+    {"n": 7, "place": "ECUADOR", "field": "POLITICS", "region": "LATIN AMERICA", "pin": [-0.2, -78.5], "status": "SCHEDULED", "icon": "ballot",
      "title": "Local elections: 13.8M voters", "fact": "5,742 posts, 51,731 candidates."},
-    {"n": 7, "place": "UKRAINE / RUSSIA", "status": "LATEST", "icon": "drone",
+    {"n": 8, "place": "UKRAINE / RUSSIA", "field": "CONFLICT", "region": "EUROPE", "pin": [50.4, 30.5], "status": "LATEST", "icon": "drone",
      "title": "Energy strikes go on", "fact": "Drones kill 10+ civilians; refinery hit."},
-    {"n": 8, "place": "DR CONGO", "status": "ONGOING", "icon": "virus",
+    {"n": 9, "place": "DR CONGO", "field": "HEALTH", "region": "AFRICA", "pin": [-2.9, 23.6], "status": "ONGOING", "icon": "virus",
      "title": "Deadliest Ebola outbreak", "fact": "11,042 cases, 5,387+ deaths; no vaccine."},
-    {"n": 9, "place": "QATAR", "status": "SCHEDULED", "icon": "flag",
-     "title": "F1 Qatar GP at Lusail", "fact": "57 laps, lights out 16:00 UTC."},
-    {"n": 10, "place": "MYANMAR", "status": "REPORTED", "icon": "jet",
-     "title": "Air strikes hit civilians", "fact": "21 killed at a wedding in Moe Bye."}
+    {"n": 10, "place": "QATAR", "field": "SPORT", "region": "MIDDLE EAST", "pin": [25.3, 51.5], "status": "SCHEDULED", "icon": "flag",
+     "title": "F1 Qatar GP at Lusail", "fact": "57 laps, lights out 16:00 UTC."}
+  ],
+  "also": [
+    {"n": 11, "place": "USA · LOS ANGELES", "field": "DISASTER", "region": "N. AMERICA", "pin": [33.9, -118.4], "text": "M5.0 quake near Manhattan Beach; glass damaged at LAX"},
+    {"n": 12, "place": "TAIWAN", "field": "POLITICS", "region": "ASIA", "pin": [25.0, 121.5], "text": "Local polls: KMT's Chiang re-elected Taipei mayor; DPP gains"},
+    {"n": 13, "place": "PAKISTAN · KARACHI", "field": "DISASTER", "region": "ASIA", "pin": [24.9, 67.0], "text": "Building collapse kills 13; 516 buildings sealed"},
+    {"n": 14, "place": "RUSSIA · KAMCHATKA", "field": "DISASTER", "region": "ASIA", "pin": [53.0, 158.6], "text": "M6.7 quake 62 km NNW of Yelizovo (USGS)"},
+    {"n": 15, "place": "AFGHANISTAN · KUNAR", "field": "CONFLICT", "region": "ASIA", "text": "Dynamite store blast by school kills students (7-10)"},
+    {"n": 16, "place": "MYANMAR", "field": "CONFLICT", "region": "ASIA", "pin": [21.0, 96.0], "text": "Air strikes kill 21 at a wedding in Moe Bye, 9 in Mrauk-U"},
+    {"n": 17, "place": "SOUTH KOREA", "field": "TECH", "region": "ASIA", "pin": [37.5, 127.0], "text": "Korea Post breach: data of 113,000+ customers leaked"},
+    {"n": 18, "place": "S. KOREA · GYEONGJU", "field": "DISASTER", "region": "ASIA", "text": "Wildfire; 10 helicopters deployed"},
+    {"n": 19, "place": "ALBANIA", "field": "POLITICS", "region": "EUROPE", "text": "Thousands protest PM Rama on Independence Day; clashes"},
+    {"n": 20, "place": "FRANCE", "field": "SOCIETY", "region": "EUROPE", "text": "Marches against violence on women; 149 femicides this year"},
+    {"n": 21, "place": "DIPLOMACY", "field": "DIPLOMACY", "region": "MIDDLE EAST", "text": "8 nations incl. France, UK urge Palestinian vote in early 2027"},
+    {"n": 22, "place": "GREECE", "field": "MIGRATION", "region": "EUROPE", "text": "Hundreds of migrants reach Crete, Gavdos in 48 h; 2 dead"},
+    {"n": 23, "place": "ARGENTINA / UK", "field": "ENERGY", "region": "LATIN AMERICA", "pin": [-51.7, -59.0], "text": "ITLOS rejects bid to halt Falklands Sea Lion oil project"},
+    {"n": 24, "place": "PERU / ECUADOR", "field": "DISASTER", "region": "LATIN AMERICA", "text": "El Niño floods; Ecuador 34+ dead since August"},
+    {"n": 25, "place": "USA · MARKETS", "field": "ECONOMY", "region": "N. AMERICA", "text": "Trump-backed WLFI token falls about 50% overnight"},
+    {"n": 26, "place": "URUGUAY · FOOTBALL", "field": "SPORT", "region": "LATIN AMERICA", "pin": [-34.9, -56.2], "text": "Palmeiras beat Estudiantes 1-0: 4th Copa Libertadores"},
+    {"n": 27, "place": "ITALY · TENNIS", "field": "SPORT", "region": "EUROPE", "text": "Davis Cup final, Italy v Spain in Bologna today"},
+    {"n": 28, "place": "ENGLAND · FOOTBALL", "field": "SPORT", "region": "EUROPE", "text": "Brentford 4-0 Man United; Arsenal v Man City today"},
+    {"n": 29, "place": "NZ · CRICKET", "field": "SPORT", "region": "OCEANIA", "pin": [-43.5, 172.6], "text": "India 116-6 replying to 356, Christchurch Test; day 3"},
+    {"n": 30, "place": "AUSTRALIA · CRICKET", "field": "SPORT", "region": "OCEANIA", "text": "Australia v England T20I in Sydney, 08:15 UTC"}
   ],
   "numbers": [
-    ["350", "seats in Spain's Congress"],
-    ["4", "Swiss national votes"],
-    ["13.8M", "Ecuador voters"],
-    ["57", "laps at Lusail"],
-    ["11,042", "Ebola cases, DR Congo"]
-  ],
-  "timeline": [
-    ["08:00", "Spain polls open"],
-    ["11:00", "Swiss polls close (noon)"],
-    ["16:00", "F1 Qatar GP start"],
-    ["19:00", "Spain polls close"],
-    ["23:00", "Ecuador early results"]
-  ],
-  "pins": [
-    [1, 40.4, -3.7],
-    [2, 26.6, 56.5],
-    [3, 46.9, 7.4],
-    [4, 15.4, 44.2],
-    [5, 31.8, 35.2],
-    [6, -0.2, -78.5],
-    [7, 50.4, 30.5],
-    [8, -2.9, 23.6],
-    [9, 25.5, 51.5],
-    [10, 21.0, 96.0]
+    ["50-3", "Victoria seats, Coalition v Labor"],
+    ["M5.0", "Los Angeles earthquake"],
+    ["13", "dead in Karachi collapse"],
+    ["11,042", "Ebola cases, DR Congo"],
+    ["1,246", "drones Russia claims downed"]
   ],
   "date_check": [
     "27 Nov: Israeli strike kills 2 MSF guards, Gaza",
-    "26 Nov: 2 Italian technicians killed in Kuwait",
-    "28 Nov: Brentford 4-0 Man United"
+    "26 Nov: 2 Italians killed in Kuwait",
+    "27 Nov: Kenya cult leader Mackenzie convicted",
+    "27 Nov: FCC approves Musk satellite plan"
   ],
   "legend": [
+    ["OFFICIAL", "official count"],
     ["SCHEDULED", "set for today"],
-    ["REPORTED", "by news agencies"],
+    ["REPORTED", "news agencies"],
     ["CLAIM", "one side, unverified"],
-    ["ONGOING", "continuing story"],
+    ["ONGOING", "continuing"],
     ["LATEST", "newest update"]
   ],
-  "footer": "Sources: Al Jazeera, Reuters, swissinfo, Le Temps, Primicias, formula1.com · compiled 29 Nov 2026 01:30 UTC · results pending"
+  "footer": "Sources: Al Jazeera, Reuters, ABC Australia, USGS, Focus Taiwan, Dawn, Korea Herald, France24, ESPN, daviscup.com, swissinfo, Le Temps, Primicias, formula1.com · compiled 29 Nov 2026 02:00 UTC · results pending"
 }
