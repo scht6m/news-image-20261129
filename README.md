@@ -22,15 +22,17 @@ python tools/make_image.py
 
 Compiled 29 Nov 2026, about 02:00 UTC, before most results: votes are shown as scheduled, claims as claims. Stories first reported late on 28 Nov UTC are already 29 Nov in Asia and the Pacific.
 
-- Al Jazeera: Spain election, Iran war and Hormuz tanker, Houthi and coalition claims, Israel coalition talks, Ukraine/Russia strikes, Myanmar air strikes, Afghanistan blast, Palestinian elections statement, Greece migrants
-- Reuters: Spain snap election called (9 Nov), Falklands ITLOS ruling, WLFI token, Albania protest
+- Al Jazeera: Spain election, Iran war and Hormuz tanker, Houthi and coalition claims, Israel coalition talks, Ukraine/Russia strikes, Myanmar air strikes, Afghanistan blast, Greece migrants, Albania protest, Falklands ITLOS ruling, El Niño floods, Los Angeles quake damage, Premier League
+- Reuters (via The Star): Spain snap election polls (9 Nov)
 - ABC Australia: Victorian state election count
 - USGS: Los Angeles M5.0 and Kamchatka M6.7 earthquakes
 - Focus Taiwan: Taiwan local elections
-- Dawn: Karachi building collapse
+- Dawn: Karachi building collapse, Afghanistan blast toll, WLFI token, Palestinian elections statement, India Test in Christchurch
 - Korea Herald: Korea Post data breach, Gyeongju wildfire
-- France24: marches against violence on women, El Niño floods in Peru and Ecuador
-- ESPN: Copa Libertadores final, Premier League, India Test in Christchurch, Australia v England T20I
+- France24: marches against violence on women, Palestinian elections statement, Taiwan local elections, Copa Libertadores final
+- ESPN: Copa Libertadores final
+- RNZ: India Test in Christchurch, Los Angeles quake
+- Wisden, cricket.com.au: Australia v England T20I schedule
 - daviscup.com: Davis Cup final
 - swissinfo, Le Temps: the four Swiss federal votes
 - Primicias: Ecuador local elections
