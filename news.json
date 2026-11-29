@@ -1,0 +1,106 @@
+{
+  "date": "SUNDAY 29 NOVEMBER 2026",
+  "kicker": "THE WORLD'S NEWS IN ONE PAGE",
+  "subtitle": "Spain votes in a snap election · Tanker hit by mine near Hormuz · Swiss decide four referendums",
+  "regions": ["EUROPE", "MIDDLE EAST", "LATIN AMERICA", "AFRICA", "ASIA"],
+  "main": [
+    {
+      "n": 1,
+      "place": "SPAIN",
+      "field": "POLITICS",
+      "badge": "350 SEATS",
+      "status": "SCHEDULED",
+      "icon": "ballot",
+      "title": "Spain holds snap general election",
+      "facts": [
+        "Sánchez called it after parliament rejected two tenant laws.",
+        "Polls put Feijóo's PP first; 176 seats needed for a majority.",
+        "Polls open 08:00-19:00 GMT."
+      ]
+    },
+    {
+      "n": 2,
+      "place": "STRAIT OF HORMUZ",
+      "field": "WAR · ENERGY",
+      "badge": "TANKER FIRE",
+      "status": "CLAIM",
+      "icon": "tanker",
+      "title": "Iran says tanker hit sea mine",
+      "facts": [
+        "Iran's navy: oil tanker on fire east of Hormuz after a mine.",
+        "Iran also claims it downed an 'enemy' drone.",
+        "War since Feb 2026; Iran is blockading the strait."
+      ]
+    },
+    {
+      "n": 3,
+      "place": "SWITZERLAND",
+      "field": "DIRECT DEMOCRACY",
+      "badge": "4 VOTES",
+      "status": "SCHEDULED",
+      "icon": "swiss",
+      "title": "Swiss vote in four referendums",
+      "facts": [
+        "VAT rise to fund 13th AHV pension (people + cantons).",
+        "Also: fireworks curbs, married-couple tax,",
+        "war-material export law.",
+        "Results through the afternoon."
+      ]
+    }
+  ],
+  "small": [
+    {"n": 4, "place": "YEMEN / SAUDI", "status": "CLAIM", "icon": "missile",
+     "title": "Houthis claim 5 Saudi strikes", "fact": "Coalition: missile aimed at Riyadh destroyed."},
+    {"n": 5, "place": "ISRAEL", "status": "REPORTED", "icon": "handshake",
+     "title": "Netanyahu-Eisenkot talks", "fact": "Rotating premiership offered; deadline 6 Dec."},
+    {"n": 6, "place": "ECUADOR", "status": "SCHEDULED", "icon": "ballot",
+     "title": "Local elections: 13.8M voters", "fact": "5,742 posts, 51,731 candidates."},
+    {"n": 7, "place": "UKRAINE / RUSSIA", "status": "LATEST", "icon": "drone",
+     "title": "Energy strikes go on", "fact": "Drones kill 10+ civilians; refinery hit."},
+    {"n": 8, "place": "DR CONGO", "status": "ONGOING", "icon": "virus",
+     "title": "Deadliest Ebola outbreak", "fact": "11,042 cases, 5,387+ deaths; no vaccine."},
+    {"n": 9, "place": "QATAR", "status": "SCHEDULED", "icon": "flag",
+     "title": "F1 Qatar GP at Lusail", "fact": "57 laps, lights out 16:00 UTC."},
+    {"n": 10, "place": "MYANMAR", "status": "REPORTED", "icon": "jet",
+     "title": "Air strikes hit civilians", "fact": "21 killed at a wedding in Moe Bye."}
+  ],
+  "numbers": [
+    ["350", "seats in Spain's Congress"],
+    ["4", "Swiss national votes"],
+    ["13.8M", "Ecuador voters"],
+    ["57", "laps at Lusail"],
+    ["11,042", "Ebola cases, DR Congo"]
+  ],
+  "timeline": [
+    ["08:00", "Spain polls open"],
+    ["11:00", "Swiss polls close (noon)"],
+    ["16:00", "F1 Qatar GP start"],
+    ["19:00", "Spain polls close"],
+    ["23:00", "Ecuador early results"]
+  ],
+  "pins": [
+    [1, 40.4, -3.7],
+    [2, 26.6, 56.5],
+    [3, 46.9, 7.4],
+    [4, 15.4, 44.2],
+    [5, 31.8, 35.2],
+    [6, -0.2, -78.5],
+    [7, 50.4, 30.5],
+    [8, -2.9, 23.6],
+    [9, 25.5, 51.5],
+    [10, 21.0, 96.0]
+  ],
+  "date_check": [
+    "27 Nov: Israeli strike kills 2 MSF guards, Gaza",
+    "26 Nov: 2 Italian technicians killed in Kuwait",
+    "28 Nov: Brentford 4-0 Man United"
+  ],
+  "legend": [
+    ["SCHEDULED", "set for today"],
+    ["REPORTED", "by news agencies"],
+    ["CLAIM", "one side, unverified"],
+    ["ONGOING", "continuing story"],
+    ["LATEST", "newest update"]
+  ],
+  "footer": "Sources: Al Jazeera, Reuters, swissinfo, Le Temps, Primicias, formula1.com · compiled 29 Nov 2026 01:30 UTC · results pending"
+}
